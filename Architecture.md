@@ -1,16 +1,71 @@
 # XSLT Blender Architecture
 
-Coming soon: full breakdown of the XSLT Blender component architecture, with a description of data flow.
+For more on this topic see also the page on [[Controls]]).
 
-Also planning to discuss how the architecture mitigates and defends against certain vulnerabilities (and see also the page on [[Controls]]).
+Here's a copy of the diagram in its current form; see the latest in the repo under docs/system-architecture-diagram.svg. (When the image is merged and that link is stable, please remove this copy and call it directly.)
 
-Topics of interest include:
+![system-architecture-diagram](https://user-images.githubusercontent.com/1588228/197278320-c88987dd-790d-4dea-a178-60081f438d4d.svg)
 
-- Process insulation and the browser runtime
-- Layered systems: XSLT 1.0 and advantages of a 4th-gen domain-specific language for transformations, combined with declarative design
+> **Detailed description** The diagram shows a large box containing several smaller boxes, both inside and overlapping. The large box is labeled 'XSLT Blender Runtime'. Around and through it, an arrow around the perimeter counterclockwise goes from one to another smaller box, inside or on the boundary of the Runtime. At the top the arrow path starts in a box labeled 'Interactive Display', going to the right and down to a box labeled 'Application JS/CSS' and from there down to another (deep inside the outer box), called 'XSLT Blender JS'. From there it exits the Runtime down and back to the left, going to a new box (a the lower left) on the boundary of the Runtime box, labeled 'XML input'. From there the arrow reenters the Runtime at the lower left and goes up to a box called 'XSLT Engine (browser component)'. This box inside the Runtime is surrounded by others labeled 'XSLT Stylesheet (functional mapping)' and (for several smaller boxes) 'XSLT Modules and Resources'. From the XSLT Engine box, the arrow ascends vertically up the left side to a box called 'HTML Result', which is tightly joined to three other boxes. At the top of the diagram, this complex of four directly adjoins the box where we started, 'Interactive display'. They are called, at the top, 'browser DOM', then below this from left to right, 'HTML Result' (which the arrow pathway enters), 'Application HTML', and 'Application JS/CSS'. From the 'browser DOM' box, the arrow then exits to go back up to 'Interactive display' and complete the loop. When the arrow starts, note that the first box it enters, 'Application JS/CSS', is the rightmost of the quartet of boxes below and adjoining 'Interactive Display'. In the diagram, most boxes have solid outlines but a few have dotted outlines, namely 'Interactive display', 'browser DOM, and 'HTML Result' (at the top), and 'XML input' down at the bottom.
+
+## Process insulation and the browser runtime
+
+Keeping the entire runtime in the browser insulates these applications from the rest of your system. They run locally, but as presented to the system, they are regarded as resources acquired from the open Internet, making them susceptible to controls implemented by browsers over what kinds of resources can be freely acquired and used by requesting parties (so-called CORS policies for cross-origin resource sharing, the general title for this family of security problems). These controls prevent hijacking and misusing your system resources for unauthorized purposes, and help to prevent data exposure and data theft - making it difficult to do by mistake and easier to detect and prevent. In short, to the extent the browser protects you from applications reading data off your system unless you specifically load them, it also protects these applications from doing so.
+
+Keeping the entire runtime in the browser also keeps the data in your local system. Data supporting these operations can be loaded for processing, but it is never written out or passed to a server. From inside, the XSLT has access to functionality for retrieving data (implemented by browsers as an http `GET`) but not for posting it. The document with access to this functionality from within XSLT, `document()`, is fairly easy to find, examine and verify. Web protocols other than `http` and `https` are likely not to be supported (and can be examined when seen). Without extension, XSLT itself is limited in functionality to reading and manipulating data; extensions are also easy to detect and examine.
+
+Testing and assessing an XSLT Blender application thus entails (1) ensuring that the infrastructure is safe and dependable, and (2) that the clear and demonstrable functionality of the XSLT - judged both by examination and testing including unit testing - is innocuous from a data security perspective. Since great things can be accomplished in XSLT simply *mapping*, *renaming* and *elaborating* data structures from XML input, leveraging the latent semantics of its native format, even very simple transformations can support very useful operations.
+
+## Static vs dynamic components
+
+In this illustration there are static and dynamic components. All of these components comprise technical infrastructure implemented in software, which together in the application support data processing operations as directed by a user, in conformance with relevant specifications.
+
+Static components are written, developed, and deployed to the runtime, and serve effectively as static resources.
+
+Dynamic components are those that must change -- that cannot be static for the application to do anything at all. Even a simple application that does nothing but present a simple view of a simple data structure, will have a dynamic component to the extent that the view must be produced fresh, for a new source data set.
+
+XSLT Blender depends on the availability of an XSLT Engine as a static component. An application will then be provided with its logical specifications in the form of transformation code (XSLT). This code base can be small because it works at a high level of abstraction. Since it too is static, it can be examined, evaluated and traced.
+
+In contrast, the only dynamic elements - are the XML input -- often provided by a user or loaded at runtime (otherwise the entire application could be cached) and those components directly derived from it, namely the nominal transformation results (taking the form of HTML) and the DOM rendering of those results as they are spliced into a page view or other memory structure.
+
+Other static components besides the XSLT Engine (provided today with a browser) and the stylesheet (for an application) include the following:
+
+- Application JS/CSS - whatever script or CSS provides support for the particular project or demo
+- Application HTML - framing HTML for the page view and scripting
+- XSLT Blender JS - glue functionality for the application to use XSLT APIs (this component is maintained in Typescript and compiled into Javascript)
+
+Since the last of these is a library used across all applications, this means a particular application development entails *only*
+
+- A hosting page (one or more)
+- Some CSS for the application and maybe some light Javascript for UI support
+- An XSLT or set of XSLTs executing a mapping from an XML vocabulary into HTML, optimally tagged for the application
+- If needed, additional resources (encoded in XML)
+- Implicitly, an XML vocabulary stipulating boundaries around the scope of application
+
+For the last of these, applications here either state the vocabulary targeted, or support a 'mini' vocabulary designed as part of the application.
+
+## Deployment; caching; air-gapping
+
+## Layered systems
+
+XSLT 1.0 and advantages of a 4th-gen domain-specific language for transformations, combined with declarative design
   - interactivity and page behavior/display can be pushed out to Javascript/CSS
-  - transformations can be focused on what they do well, which nothing else does as well (tree casting / elaboration)
-- Static vs dynamic components
-- Deployment; caching; air-gapping
-- Code transparency and auditing see also [[Assessment]]
-- Reusability (same XSLTs, different applications)
+    - where it can be simpler due to XSLT's capability to express relations, providing pages with 'smart tagging'
+  - transformations can be focused on what they do well, which nothing else does as well (tree casting / filtering / ornamentation)
+
+
+## XSLT 1.0 as side-effect free, functional language
+
+In an XSLT Blender application, XML (or HTML) provided as input is provided to the browser's DOM parser, producing a DOM document instance that can be made accessible to an XSLT process. As 'pull' processor, an XSLT engine works by starting at the root of the tree of objects (built from the parser from a file, read or provided) and building a result structure as instructed by matching templates. These templates can accomplish all of the basic functional operations recognizable (from other contexts) as **map**, **filter**, and **reduce**, separately or in combination, over branches of the tree at any level of hierarchy; depending on the transformation the entire source tree may be processed, or only parts of it. This model provides for implementations to offer radically reworked variants and expressions of inputs, while avoiding performance issues as data sets grow in size and complexity. (Many or most transformations' run times will scale linearly to the size of inputs, not exponentially.)
+
+Part of how XSLT effects this is by being side-effect free, in the sense that all operations are defined to operate independently of any system state. Additional to nominal inputs (as XML documents), XSLT executions may support parameterizing sets of defined values, in the application runtime, but apart from this, XSLT 1.0 transformation must work entirely independently of external systems. This means that processors are deterministic and testable against a single specification. The XSLT 1.0 Recommendation played this role admirably until superseded by later versions of the language, and still applies usefully to XSLT 1.0 implementations such as those still available in browsers.
+
+Due additionally to its small and highly declarative [instruction set](https://mulberrytech.com/quickref/XSLT_1quickref-v2.pdf), this makes XSLT easy to read and understand, once its basic processing model is understood.
+
+## Code transparency and auditing
+
+See also [[Assessment]]
+
+## Reusability (same XSLTs, different applications)
+
+## Limits and limitations
