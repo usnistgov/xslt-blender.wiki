@@ -1,14 +1,11 @@
 
-For more on this topic see also the page on [[Controls]].
-
-# XSLT Blender Architecture
+# XSLT Blender Architecture - diagram
 
 Here's a copy of the diagram in its current form; see the latest in the repo under docs/system-architecture-diagram.svg. (When the image is merged and that link is stable, please remove this copy and call it directly.)
 
 ![system-architecture-diagram](https://user-images.githubusercontent.com/1588228/197582560-ffa4f5cf-5f48-4e40-adbc-1f5c99ca6b42.svg)
 
 > **Detailed description** The diagram shows a large box labeled "Web browser instance". It contains a number of smaller boxes, some adjoining or overlapping. The largest box inside is labeled "XSLT Blender Runtime". Sitting on its top edge is a smaller box with dotted edges labeled "Interactive Display". From here at the top, a directed path indicated by an arrow heads to the right and down into the "XSLT Blender Runtime" box, through a pair of smaller boxes on the way. The first of these, "Application JS/CSS" is a box with rounded corners. The next box down, with square corners, is "XSLT Blender JS". From there the path exits and descends to a new box (to the right side inside "XSLT Blender Runtime", labeled "XML input". The "XML Input" box is grey, with thicker edges and square corners. Directly to its left and adjoining it is a large pink box (regular edges, square corners) labeled "XSLT Engine: browser component". It contains five white boxes, with the labels "XSLT Stylesheet (functional mapping)", for the largest, and (for several smaller boxes) "XSLT Modules and Resources". Out the top on the left of the big pink "Engine" box, the arrowed path proceeds again back up the left side to a box called "HTML Result", the leftmost of the four boxes in a cluster, back in the "Interactive Display" section at the top of the diagram, where the path starts. These are called, at the top, "browser DOM", then below this from left to right, "HTML Result' (a green box, which the arrow pathway enters), "Application HTML" (a green box, rounded corners), and "Application JS/CSS" (white with rounded corners, mentioned above). From the "browser DOM" box, the arrow then exits to go back up into the "Interactive display" and complete the loop. When the arrow starts, note that the first box it enters, "Application JS/CSS", is the rightmost of the quartet of boxes below and adjoining "Interactive Display". This clockwise path through the diagram indicates the data flow, each component producing results from its inputs and passing those results to the next one.
-
 
 ## Notes on the diagram
 
