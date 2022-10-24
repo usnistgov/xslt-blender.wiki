@@ -1,6 +1,7 @@
-# XSLT Blender Architecture
 
-For more on this topic see also the page on [[Controls]]).
+For more on this topic see also the page on [[Controls]].
+
+# XSLT Blender Architecture
 
 Here's a copy of the diagram in its current form; see the latest in the repo under docs/system-architecture-diagram.svg. (When the image is merged and that link is stable, please remove this copy and call it directly.)
 
@@ -16,7 +17,7 @@ Here's a copy of the diagram in its current form; see the latest in the repo und
 - Green boxes represent HTML. The pink box is a browser component. The grey box represents the XML source for the transformation that drives the application.
 - Boxes with rounded corners are specific to an application, developed by the application developer and delivered with it. These include "Application HTML", "Application JS/CSS", and boxes representing XSLT stylesheets, components or resources. All other boxes have square corners, indicating resources either delivered with the framework, or provided by the user. Some of these boxes have dotted edges, representing dynamic components generated at runtime: "Interactive Display", "Brower DOM" and "HTML Result". Other resources (with solid edges) are considered to be static.
 
-## Process insulation and the browser runtime
+# Process insulation and the browser runtime
 
 Keeping the entire runtime in the browser insulates these applications from the rest of your system. They run locally, but as presented to the system, they are regarded as resources acquired from the open Internet, making them susceptible to controls implemented by browsers over what kinds of resources can be freely acquired and used by requesting parties (so-called CORS policies for cross-origin resource sharing, the general title for this family of security problems). These controls prevent hijacking and misusing your system resources for unauthorized purposes, and help to prevent data exposure and data theft - making it difficult to do by mistake and easier to detect and prevent. In short, to the extent the browser protects you from applications reading data off your system unless you specifically load them, it also protects these applications from doing so.
 
@@ -24,7 +25,7 @@ Keeping the entire runtime in the browser also keeps the data in your local syst
 
 Testing and assessing an XSLT Blender application thus entails (1) ensuring that the infrastructure is safe and dependable, and (2) that the clear and demonstrable functionality of the XSLT - judged both by examination and testing including unit testing - is innocuous from a data security perspective. Since great things can be accomplished in XSLT simply *mapping*, *renaming* and *elaborating* data structures from XML input, leveraging the latent semantics of its native format, even very simple transformations can support very useful operations.
 
-## Static vs dynamic components
+# Static vs dynamic components
 
 In this illustration there are static and dynamic components. All of these components comprise technical infrastructure implemented in software, which together in the application support data processing operations as directed by a user, in conformance with relevant specifications.
 
@@ -52,15 +53,14 @@ Since the last of these is a library used across all applications, this means a 
 
 For the last of these, applications here either state the vocabulary targeted, or support a 'mini' vocabulary designed as part of the application.
 
-## Deployment; caching; air-gapping
+# Deployment; caching; air-gapping
 
-## Layered systems
+# Layered systems
 
 XSLT 1.0 and advantages of a 4th-gen domain-specific language for transformations, combined with declarative design
   - interactivity and page behavior/display can be pushed out to Javascript/CSS
     - where it can be simpler due to XSLT's capability to express relations, providing pages with 'smart tagging'
   - transformations can be focused on what they do well, which nothing else does as well (tree casting / filtering / ornamentation)
-
 
 ## XSLT 1.0 as side-effect free, functional language
 
@@ -70,10 +70,10 @@ Part of how XSLT effects this is by being side-effect free, in the sense that al
 
 Due additionally to its small and highly declarative [instruction set](https://mulberrytech.com/quickref/XSLT_1quickref-v2.pdf), this makes XSLT easy to read and understand, once its basic processing model is understood.
 
-## Code transparency and auditing
+# Code transparency and auditing
 
 See also [[Assessment]]
 
-## Reusability (same XSLTs, different applications)
+# Reusability (same XSLTs, different applications)
 
-## Limits and limitations
+# Limits and limitations
