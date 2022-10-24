@@ -1,0 +1,6 @@
+# XSLT 1.0 Resources
+
+- [XSLT 1.0 Recommendation](https://www.w3.org/TR/xslt-10/) from W3C
+- [XPath 1.0 Recommendation](https://www.w3.org/TR/1999/REC-xpath-19991116/) from W3C
+- Mulberry Technologies, Inc. [Quick Reference](https://mulberrytech.com/quickref/XSLT_1quickref-v2.pdf) (PDF)
+- [How XSLT Works](http://www.lenzconsulting.com/how-xslt-works/) book excerpt by Evan Lenz
