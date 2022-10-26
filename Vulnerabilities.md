@@ -8,7 +8,7 @@ While vulnerabilities in general may be a ["real thing"](https://github.com/usni
 
 This is simply illustrated by a hypothetical vulnerability: you have given out too many copies of your house keys, and now too many friends and relations have them and you don't know who. But you also don't lock your house. The "missing keys" problem can be mitigated by replacing your locks and not sharing copies of the new keys. But if you still don't lock your house, you are not actually reducing your risk of people entering uninvited.
 
-XSLT-based systems are similar. Defending the inside is not worthwhile if the perimeter is not defended -- or if nothing requires defending. XSLT-based systems are most easily defended by not doing things that get you into trouble. If you avoid doing the bad things, the system itself is designed to provide a high measure of safety, by default. In this respect, XSLT 1.0 is kind of the child safety seat of Internet technology. Use it and you won't do things by accident that you really shouldn't be doing. This applies not only to data security but indeed, often, to efficiency and maintainability as well. In 2022, leaving side the self-fulfilling perspective of not being able to find talent, for anyone to regard XML and XSLT as especially "risky" from a data security or indeed any point of view, is both paradoxical and regrettable, perhaps reflecting scary reputations more than real experience, when considered in view of the actual problems caused by bad software -- but not by any particular technology stack.
+XSLT-based systems are similar. Defending the inside is more difficult if the perimeter is not defended -- and unnecessary if nothing requires defending. XSLT-based systems, in both the transformations, and the applications that orchestrate them, are most easily defended by not doing things that get you into trouble. If you avoid doing the bad things, the system itself is designed to provide a high measure of safety, by default. In this respect, XSLT 1.0 is kind of the child safety seat of Internet technology. Use it properly and you won't do things by accident that you really shouldn't be doing. This applies not only to data security but indeed, often, to efficiency and maintainability as well. In 2022, leaving side the self-fulfilling perspective of not being able to find talent, for anyone to regard XML and XSLT as especially "risky" from a data security or indeed any point of view, is both paradoxical and regrettable, perhaps reflecting scary reputations more than real experience, when considered in view of the actual problems caused by bad software -- but not by any particular technology stack.
 
 By another analogy, this would be as much as to say that because terrible buildings have sometimes been constructed out of concrete, therefore concrete is a terrible building material. Effectively this means that one never learns the actual properties of concrete, how to build things out of it, and when to use other materials along with it, or instead.
 
@@ -49,6 +49,24 @@ Applications also commonly have a little of their own Javascript to support user
 # XSLT 1.0 soft spots and defenses
 
 [list hypothetical or purported soft spots and mitigations or defenses]
+
+## Bad practices and trouble signs
+
+(any others besides these)
+
+### Careless use of extension functions and libraries
+
+### Writing tags with DOE
+
+disable-output-escaping to write literal code (ha)
+
+XSLT that (ab)uses doe to perform 'tag writing' - demo how it doesn't work?
+
+### Indiscriminate node copying of unknown/untrusted inputs
+
+`xsl:copy` matching `script`, etc.
+
+What happens to the result? Is it executed?
 
 # XML soft spots and defenses
 
