@@ -46,6 +46,10 @@ Consequently the Typescript and (transpiled) Javascript libraries are small and 
 
 Applications also commonly have a little of their own Javascript to support user interaction, which can be observed and tested on the page.
 
+# Strengths of declarative, layered architecture
+
+Since an XSLT processor's job -- the requirement it addresses -- is to produce for a given input a result that is *deterministic* and *conformant to a known rule set* (i.e. the language specification) -- it is isolated from any system interaction. Often, an XSLT application has only two points of exposure for any given runtime additional to the XSLT itself, namely a single nominal *source* and a single nominal *result*, whose handling is managed by a single calling application (in the case of XSLT Blender, the page Javascript). This isolation makes it both more robust and more traceable. (See the [Vulnerabilities](wiki/Vulnerabilities) page.) Unlike Javascript, for example, XSLT cannot use http POST or PUT, and has no interface with browser events. Moreover, by default (that is, until modified to do otherwise), an XSLT transformation does nothing with data but 'dump' it, and the application does nothing with a dump but display it. For a display application this is a safe default. For applications that work on unsafe inputs (such as for example HTML or SVG inputs containing raw, executable script), it enforces sanitization by design.
+
 # XSLT 1.0 soft spots and defenses
 
 [list hypothetical or purported soft spots and mitigations or defenses]
