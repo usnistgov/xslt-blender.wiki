@@ -3,6 +3,7 @@
 - [[Architecture]]
 - [[Assessment]]
 - [[Controls]] listing NIST SP 800-53 controls
+- [[Strengths]] of the stack
 - [[Vulnerabilities]] of XML, XSLT 1.0, XSLT Blender
 
 # XSLT 1.0 Resources
