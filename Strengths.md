@@ -8,9 +8,20 @@ This can be tested by using any of these applications off line with no network c
 
 # Separation of concerns
 
-Assuming each of the separated concerns is addressed adequately, strong SOC provides for easier more sustainable maintenance.
+As described on the [[Architecture]] page, a typical application is designed using a combination of complementary resources deployed in *layers*, each of which provides a distinct if related set of design problems.
 
-It also makes it possible to deliver similar functionality within different application contexts, when useful, because code bases are more portable. Tweaking a CSS is easier than changing an XSLT; but the same XSLT might be used to good effect along with very different CSS.
+- HTML/CSS/Javascript/page interactivity
+- XSLT supporting HTML view
+- XML source (tag set / model / constraints / usage scenario)
+- browser environment with XSLT and ECMAScript support
+
+Assuming each of the separated concerns is addressed adequately, their strong separation provides for easier more sustainable maintenance. It is worth questioning whether this assumption applies - or not. XSLT is fantastic if you have XSLT expertise available and as long as the stack holds up.
+
+One purpose of this repository and [Demo portal](http://pages.nist.gov/xslt-blender) is to serve as a test of the latter dependency in this statement -- does the stack hold up?
+
+As long as that can be shown, and assuming XSLT skills are at hand, the strong separation between the 'machine' (in this case, the browser combined with its on-board XSLT engine), the 'source data', the 'stylesheet', and the 'page', makes extension and maintenance over time possible. Each layer can be simpler and more consistent on its own terms. The bottom layer is a commodity and the second layer up is typically also supported by standards such as TEI, DocBook, DITA, NISO JATS, NISO STS, OSCAL and others.
+
+The separation also makes it possible to deliver similar functionality within different application contexts, when useful, because code bases are more portable. Tweaking a CSS is often easier than changing an XSLT; but the same XSLT might also be used to good effect in a different use case, paired with very different CSS.
 
 # Integration with web tech / HTML
 
