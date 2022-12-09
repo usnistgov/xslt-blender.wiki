@@ -3,6 +3,7 @@
 - [[Architecture]]
 - [[Assessment]]
 - [[Controls]] listing NIST SP 800-53 controls
+- [[Open Security]] - standards, open-source software, and information systems security
 - [[Strengths]] of the stack
 - [[Vulnerabilities]] of XML, XSLT 1.0, XSLT Blender
 
