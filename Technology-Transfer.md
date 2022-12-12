@@ -4,7 +4,7 @@ How this site intends to enable wider adoption of the ideas and methods illustra
 
 This site presents a demo in the form of a service or set of services. Each demonstration shows how such a service can work, not simply by describing a feature set but by offering one, to some degree of completion.
 
-As a model or demonstration of a service, however, any project on this site can also be copied, cloned or adapted to provide an actual service. Permission from the site owners and maintainers is not necessary to do this, while license restrictions are respected.
+As a model or demonstration of a service, however, any project on this site can also be copied, cloned or adapted to provide an actual service. Permission from the site owners and maintainers is not necessary to do this, while terms of the [license](../blob/master/LICENSE) are respected.
 
 Users of the applications might keep in mind the goal of *public research in the public interest*:
 
@@ -30,6 +30,14 @@ Accordingly:
 * For this, a plain web server (Apache, IIS, `http-server` or other) works fine as long as it serves the standard MIME types.
 * The project maintenance model entails a strong focus on documentation (enabling others to build) rather than on new features of old demonstrations.
 * While credit to the project must be included (as per licensing), your adaptation of the XSLT Blender does not need to follow this maintenance or tech transfer model -- make your own.
+
+# Is anyone listening?
+
+As noted elsewhere, project feedback is welcome in the repository [Issues](../../issues), which can serve as both a platform for discussion and planning, and a springboard for other communications.
+
+However, one advantage of using a standard technology is that specialized knowledge should not be required to use it. XSLT 1.0 is deliberately selected here for many reasons, one of which is that it is well understood and thoroughly documented, both as a standard and as a technology and (open-ended) set of applications. Another reason for the openness of this project is that we can discuss it in the open.
+
+Public channels such as mailing lists, chat forums or others should be included among your options for support of this technology. To the extent that the project succeeds in its goals, inside knowledge should not be necessary to understand or make use of it.
 
 # Project sunset
 
