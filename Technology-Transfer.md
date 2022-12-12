@@ -22,14 +22,15 @@ This is in keeping with the "Least Power" principle (see [[Controls]]). When not
 
 Accordingly:
 
-* **Dependencies** on external software libraries **are kept to zero** wherever possible.
-* Resources are kept **open and transparent**, not packaged and opaque.
-* Functionality is 'level' (same for all users); there are **no accounts** or privileges to manage.
 * Everything is maintained in git and kept **publicly accessible** on Github for forking or cloning.
-* You don't need to use the [public demonstration portal](https://pages.nist.gov/xslt-blender): **feel free to run your own** copy of the XSLT Blender.
-* For this, **a plain web server works fine** (Apache, IIS, `http-server` or other) as long as it serves the standard MIME types.
+* All resources are kept **open and transparent**, not packaged and opaque.
+* Functionality is 'level' (same for all users); there are **no accounts** or privileges to manage.
+* **Dependencies** on external software libraries **are kept to zero** wherever possible.
+  * **A plain web server works fine** serving files locally or over the network.
+  * Since applications never save or transmit data, there is **no back end** to maintain either.
 * The project maintenance model entails a strong **focus on documentation** (enabling others to build) rather than on new features of old demonstrations.
-* While credit to the project must be included (as per licensing), your adaptation of the XSLT Blender does not need to follow this maintenance or tech transfer model -- **make your own**.
+* You don't need to use the [public demonstration portal](https://pages.nist.gov/xslt-blender): **feel free to run your own** copy of the XSLT Blender.
+* While credit to the project must be included (as per licensing), your adaptation of the XSLT Blender does not need to follow this maintenance or tech transfer model -- **adapt to your purposes**.
 
 # Is anyone listening?
 
