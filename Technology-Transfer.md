@@ -18,7 +18,7 @@ Users of the applications might keep in mind the goal of *public research in the
 
 The technology transfer model being adopted by this demonstration (repository and live web pages) might be termed "weightless" in the sense that it aspires to be as easy as possible by making it as *lightweight* as possible.
 
-This is in keeping with the "Least Power" principle (see [[Controls]]). When nothing is needed but a transformation or mapping from a declarative syntax into an application format, nothing is provided except what is needed to make this occur.
+This is in keeping with the "Least Power" principle (see [[Controls]]). When nothing is needed but a transformation or mapping from a declarative syntax into an application format, nothing is provided except what is needed to make this occur and illustrate how it is done.
 
 Accordingly:
 
