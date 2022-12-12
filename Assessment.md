@@ -1,3 +1,9 @@
+# Operational context
+
+XSLT Blender applications depend on a web browser with everything that entails regarding an application stack. "Web browser" in this case designates an application that implements the following specifications: HTML5, HTML, CSS, ECMAScript, DOM Level 4 XML/XSLT 1.0 API.
+
+Further dependencies may be introduced for particular applications, so each application must be assessed independently. However if this operational base is not secure, the application cannot be secure, so an assessment must start with this context.
+
 # XSLT Blender Assessment
 
 Assessing this application pattern, or one of these applications, for security exposure and risks.
