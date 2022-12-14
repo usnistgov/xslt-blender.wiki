@@ -29,4 +29,8 @@ Relatively strong integration between XML/XSLT and web technologies continues to
 
 # Small code bases
 
-XSLT is a verbose language if character count is the criterion. Nevertheless because it is declarative and because its processing model is highly optimized for the use case (*document transformation*, typically entailing map, filter *and* reduce operations in some combination), XSLT applications can frequently be small and succinct even when XSLT itself is not.
+XSLT is a verbose language if character count is the measure. Nevertheless because it is declarative and because its processing model is highly optimized for the use case (*document transformation*, typically entailing map, filter *and* reduce operations in some combination), XSLT applications can frequently be small and succinct even when XSLT itself is not.
+
+# Obsolete, obsolescent, or stable?
+
+Intriguingly, XSLT 1.0 provides implicit assurance because the technology is relatively stable, especially when compared to alternatives. Even while XSLT continues to evolve (through versions 3.0, 3.1, 4.0?), XSLT 1.0 remains as defined. No new development of the core technology means no new bugs and no new vulnerabilities.
