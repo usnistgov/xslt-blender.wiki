@@ -3,9 +3,9 @@
 - [[Architecture]]
 - [[Assessment]]
 - [[Controls]] listing NIST SP 800-53 controls
+- [[Maintenance and Support]] model for this project
 - [[Open Security]] - standards, open-source software, and information systems security
 - [[Strengths]] of the stack
-- [[Technology Transfer]] model for this project
 - [[Vulnerabilities]] of XML, XSLT 1.0, XSLT Blender
 
 # XSLT 1.0 Resources
