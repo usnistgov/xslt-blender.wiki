@@ -8,7 +8,7 @@ An HTML page with some lightweight Javascript provides an application space. The
 
 This site and its resources are provided as part of ongoing research into the security implications of open, standards-based declarative formats, with XML/XSLT (technologies standardized at the Worldwide Web Consortium) as an *exemplum* and test (proof) case.
 
-This includes not only the technology as a set of specifications but also as a a set And commodity tools/technologies designed to support them.
+This includes not only the technology as a set of specifications but also as a set of tools and technologies designed to support them.
 
 Some of the underlying security principles to be demonstrated are implicit and not well understood; this site hopes to help elucidate them. On the whole, one of the project goals is to help surface, by example, what those principles are, including:
 
