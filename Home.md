@@ -4,6 +4,24 @@ XSLT Blender is a mix of old-school and newfangled document processing logic, de
 
 An HTML page with some lightweight Javascript provides an application space. The contents of the page, however, are not provided statically, but rather are generated dynamically from a source data file (encoded in XML), typically although not necessarily loaded by the user. This dynamic production enables pages that are pre-wired for application logic, while never requiring any data be moved off the user's system, since the application has come to the user. Small code bases can underlie logic customized and tuned to the use case, and deployment requires only a plain web server. Applications well-suited for the framework include preview/display, analytic applications, 'reflection', data and code polling and auditing, anonymization/sanitization, and a host of others. See [the portal](https://pages.nist.gov/xslt-blender) for demonstrations.
 
+## Systems security and XML/XSLT
+
+This site and its resources are provided as part of ongoing research into the security implications of open, standards-based declarative formats, with XML/XSLT (technologies standardized at the Worldwide Web Consortium) as an *exemplum* and test (proof) case.
+
+This includes not only the technology as a set of specifications but also as a a set And commodity tools/technologies designed to support them.
+
+Some of the underlying security principles to be demonstrated are implicit and not well understood; this site hopes to help elucidate them. On the whole, one of the project goals is to help surface, by example, what those principles are, including:
+
+* Specification and exposition
+* Testability/verifiability
+* Transparency
+* Unencumbered access
+* Appropriate transparency of process
+
+## On this wiki
+
+(And see the contents listing panel to the right.)
+
 [Architecture](Architecture) - Applications delivered from this portal use the same libraries, but each one is distinct and independent. The architectural pattern they follow is the same. It is optimized for distribution of capability, not data - that is, this is not about publishing information at scale, but about making tools available that let people use the information they have, in new and better ways, safely, securely and maintainably. Because all the components are standards-based, they can also be factored out and reused in other systems.
 
 [Assessment](Assessment) - An XSLT-based system, designed to consume XML data, is layered and standards-based, so assessing it requires a holistic approach.
