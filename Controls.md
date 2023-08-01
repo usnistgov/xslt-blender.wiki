@@ -6,7 +6,25 @@ Any system can be used insecurely. But some systems are easier to use securely t
 
 In other words, how you use it makes all the difference, while at the same time, some simple principles and precautions applied at a deeper level - in the system's design and deployment - can also make a huge difference, by protecting you and your data by default, and by architectural and design features that "build in" data safety (and broader system security), not just excluding them as "not a problem" (which inevitably means someone else's problem).
 
-The following synopsis lists SP 800-53 controls supported, broadly, by these applications, in their design, development and maintenance.
+The following synopsis lists SP 800-53 controls supported, broadly, by these applications, in their design, development and maintenance. Some of the ways these controls are addressed are consequences not of XSLT Blender as such, but of the open technologies (XML and XSLT) on which it is based.
+
+# AC-4 Information Flow Enforcement
+
+The most important consideration for this assessment is how, in contrast to other web-based applications (which tend to do poorly in view of this control), XSLT Blender supports respecting boundaries around information flow simply by processing all data in the client application (browser), i.e. in software already within the user's perimeter. No data is exfiltrated or exposed to any process on another system.
+
+Architecturally, this is accomplished by passing the capability (represented by the application) into the user's organization rather than bringing data out of it (albeit 'temporarily').
+
+One security concern in the current environment is that these two scenarios - processing data in the browser, vs uploading it to a server and trusting its black box behaviors, are difficult to distinguish. Work needs to be done on exposing this difference and its significance to end users who must be responsible for this control.
+
+## AC-4 (14) Security or Privacy Policy Filter Constraints
+
+> When transferring information between different security domains, implement [Assignment: organization-defined security or privacy policy filters] requiring fully enumerated formats that restrict data structure and content. Discussion: Data structure and content restrictions reduce the range of potential malicious or unsanctioned content in cross-domain transactions. Security or privacy policy filters that restrict data structures include restricting file sizes and field lengths. Data content policy filters include encoding formats for character sets, restricting character data fields to only contain alpha-numeric characters, prohibiting special characters, and validating schema structures.
+
+In summary: know your formats, use only known formats, and consider only properly externalized (standardized, published, documented) formats to be "known" or knowable.
+
+This is complementary to XSLT Blender since while it does not enforce this boundary, it enables cross-organizational support of the boundary for users and organizations who respect it (by using supported standards such as NISO STS or OSCAL).
+
+Other known/knowable formats for these purposes include the 'big' XML-based standards: NISO JATS, TEI, OASIS DocBook, DITA, and many others of different kinds and to different degrees.
 
 # AC-6 Least Privilege
 
@@ -16,11 +34,14 @@ Inasmuch as all applications run entirely within the browser, access controls ap
 
 XSLT provides a 'functional black box' limited in interaction with the system. There is basically nothing that an XSLT engine can do other than hang up, error out, or deliver a result in a known form -- in the case of XSLT Blender, a DOM (document object instance). Since 
 
-The CM-7 control and its enhancements describe how to limit access and capabilities for systems to prevent unauthorized use by software. These provisions explicitly make exception for software, like XSLT Blender, whose source code is given. (In the case of XSLT Blender applications, there are no binaries at all, as both XSLT and Javascript run as interpreted languages in the browser runtime.) Nonetheless, for any application developed and deployed on this model, the browser offers such a limited-privilege environment for extra security, helping to protect against either malicious or unintended breaches or failures.
+The CM-7 control and its enhancements describe how to limit access and capabilities for systems to prevent unauthorized use by software. As does AC-4(14), these provisions explicitly make exception for software, like XSLT Blender, whose source code is given. (In the case of XSLT Blender applications, there are no binaries at all, as both XSLT and Javascript run as interpreted languages in the browser runtime.) Nonetheless, for any application developed and deployed on this model, the browser offers such a limited-privilege environment for extra security, helping to protect against either malicious or unintended breaches or failures.
 
 ## CM-7(6) Confined Environments with Limited Privileges
 
 ## CM-7(7) Code Execution in Protected Environments
+
+If high sensitivity warrants the extra costs in monitoring, browser usage can be monitored and XSLT-Blender-based processes logged for traceability.
+
 
 ## CM-7(8) Binary or Machine Executable Code
 
@@ -56,6 +77,8 @@ This control is served by the separation between the operating system, the brows
 XSLT Blender applications are built on relevant standards: HTML, CSS, Javascript (ECMAScript), XML and XSLT. Frequently an application may be scoped to a standardized form of XML. These standards provide a basis for platform independence by offering multiple implementations. To serve an XSLT Blender  application requires only a generic (plain) web server configured to deliver the needed file formats via a single, well-secured protocol, `https`.
 
 One easy way to see this principle in action is to try any XSLT Blender application in two different browsers.
+
+> Discussion: Platforms are combinations of hardware, firmware, and software components used to execute software applications. Platforms include operating systems, the underlying computer architectures, or both. Platform-independent applications are applications with the capability to execute on multiple platforms. Such applications promote portability and reconstitution on different platforms. Application portability and the ability to reconstitute on different platforms increase the availability of mission-essential functions within organizations in situations where systems with specific operating systems are under attack.
 
 # SC-36 Distributed Processing and Storage
 
