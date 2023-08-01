@@ -24,6 +24,11 @@ The CM-7 control and its enhancements describe how to limit access and capabilit
 
 ## CM-7(8) Binary or Machine Executable Code
 
+> (a) Prohibit the use of binary or machine-executable code from sources with limited or no 
+warranty or without the provision of source code
+
+(b) allows exceptions to be made, but since XSLT Blender source code is always posted, always available and traceable, this control does not apply - no binaries are required to execute code in the (approved) installed base.
+
 # CM-10 Software Usage Restrictions
 
 XSLT Blender and applications distributed with it on github.com/usnistgov/xslt-blender are in the public domain and not subject to usage restrictions based on IP or copyright.
