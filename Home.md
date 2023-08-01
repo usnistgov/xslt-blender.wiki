@@ -13,10 +13,9 @@ This includes not only the technology as a set of specifications but also as a a
 Some of the underlying security principles to be demonstrated are implicit and not well understood; this site hopes to help elucidate them. On the whole, one of the project goals is to help surface, by example, what those principles are, including:
 
 * Specification and exposition
-* Testability/verifiability
-* Transparency
+* Testability and verifiability
 * Unencumbered access
-* Appropriate transparency of process
+* "Transparency by default" into data, policies and process
 
 ## On this wiki
 
