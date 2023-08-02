@@ -19,9 +19,11 @@ The applicability of these principles will never be absolute. "Transparency by d
 
 ## DISCLAIMERS
 
-> Certain software applications and platforms are identified in this documentation for purposes of explanation and demonstration. Such identification does not imply recommendation or endorsement of any product or service by NIST, nor does it imply that the materials or equipment identified are necessarily the best available for any purpose including the purposes described.
->
+As research product representing the perspectives of the contributors, this work is subject to disclaimers:
+
 > The opinions, recommendations, findings, and conclusions in this publication do not necessarily reflect the views or policies of NIST or the United States Government.
+>
+> Certain software applications and platforms are identified in this site for purposes of explanation and demonstration. Such identification does not imply recommendation or endorsement of any product or service by NIST, nor does it imply that the software identified is necessarily the best available for any purpose.
 
 ## On this wiki
 
