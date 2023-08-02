@@ -12,12 +12,24 @@ This includes not only the technology as a set of specifications but also as a s
 
 Some of the underlying security principles to be demonstrated are implicit and not well understood; this site hopes to help elucidate them. On the whole, one of the project goals is to help surface, by example, what those principles are, including:
 
-* Specification and exposition
+* Specification and exposition of deterministic, traceable processes (I/O)
 * Testability and verifiability
-* Unencumbered access
+* Unencumbered and equitable access and availability
 * "Transparency by default" into data, policies and process
 
+The applicability of these principles will never be absolute. "Transparency by default", for example, does not override requirements for confidentiality; indeed the principle in application must recognize how "by default" does not mean "always" or "total".
+
+## DISCLAIMERS
+
+> Certain software applications and platforms are identified in this documentation for purposes of explanation and demonstration. Such identification does not imply recommendation or endorsement of any product or service by NIST, nor does it imply that the materials or equipment identified are necessarily the best available for any purpose including the purposes described.
+>
+> The opinions, recommendations, findings, and conclusions in this publication do not necessarily reflect the views or policies of NIST or the United States Government.
+
 ## On this wiki
+
+This wiki is conceived of as a workspace of [*hypomnemata*](https://en.wikipedia.org/wiki/Hypomnema) or *memoranda* in progress towards more finished and polished presentations of the same ideas and principles.
+
+Please feel free to contact the authors with ideas and feedback, or cite freely, with attribution.
 
 (And see the contents listing panel to the right.)
 
