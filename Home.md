@@ -6,7 +6,7 @@ An HTML page with some lightweight Javascript provides an application space. The
 
 ## Systems security and XML/XSLT
 
-This site and its resources are provided as part of ongoing research into the security implications of open, standards-based declarative formats, using a small set of applicaitions based on XML/XSLT (technologies standardized at the Worldwide Web Consortium) as *exempla* and test (proof) cases.
+This site and its resources are provided as part of ongoing research into the security implications of open, standards-based declarative formats, using a small set of applications based on XML/XSLT (technologies standardized at the Worldwide Web Consortium) as *exempla* and test (proof) cases.
 
 Some of the underlying security principles to be demonstrated are implicit and not well understood; this site hopes to help elucidate them. On the whole, one of the project goals is to help surface, by example, what those principles are, including:
 
