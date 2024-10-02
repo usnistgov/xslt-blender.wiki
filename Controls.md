@@ -96,4 +96,7 @@ Since XSLT engines are compliant to an external specification, and many XSLT 1.0
 
 ## SI-10(5) Restrict Inputs to Trusted Sources and Approved Formats
 
-Many projects will leverage this control enhancement. For example the STS Viewer returns "no good" for inputs not recognized as NIST STS format.
+Many projects implement this control enhancement, which in addition to offering security, helps to define exception handling in general.
+
+For example the STS Viewer returns "no good" for inputs not recognized as NIST STS format.
+
